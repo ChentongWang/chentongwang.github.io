@@ -29,10 +29,10 @@
     for (const translation of translatedAttributes) {
       translation.element.setAttribute(translation.attribute, english ? translation.english : translation.chinese);
     }
-    document.title = english ? 'Chentong Wang · Homepage' : 'Chentong Wang · 个人主页';
+    document.title = english ? 'Chentong Wang · Homepage' : '王辰曈 · 个人主页';
     document.querySelector('meta[name="description"]').content = english
       ? 'Chentong Wang’s academic homepage. Education, hyperspectral processing, deep learning and future research in embodied intelligence.'
-      : 'Chentong Wang 的个人学术主页，介绍教育背景、高光谱处理与深度学习研究，以及面向具身智能的博士研究方向。';
+      : '王辰曈的个人学术主页，介绍教育背景、高光谱处理与深度学习研究，以及面向具身智能的博士研究方向。';
     languageSelect.value = preferences.language;
     themeSelect.value = preferences.theme;
   }
