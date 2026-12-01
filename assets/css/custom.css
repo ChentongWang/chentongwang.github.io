@@ -192,6 +192,7 @@ body.theme-luka .site-footer { padding-top: 0; }
   body.theme-luka .image.avatar img { width: 160px; height: 160px; }
 }
 @media (max-width: 480px) {
+  .intro-title { font-size: clamp(20px, 5.5vw, 26px); }
   .education-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .nav-right { gap: 9px; font-size: 12px; }
   .preferences { gap: 5px; }
