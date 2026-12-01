@@ -67,13 +67,75 @@
   const path = d3.geoPath(projection);
   const sphere = { type: 'Sphere' };
   const grid = d3.geoGraticule10();
+  const canvas = widget.querySelector('.globe-surface');
+  const context = canvas.getContext('2d');
+  let texture = null;
+  let frame = null;
+  let framePending = false;
+
+  function drawTexture() {
+    const size = canvas.width;
+    const radius = projection.scale() * size / 240;
+    const centerLongitude = longitude * Math.PI / 180;
+    const tilt = latitude * Math.PI / 180;
+    const sinTilt = Math.sin(tilt);
+    const cosTilt = Math.cos(tilt);
+    const { data, width, height } = texture;
+    const pixels = frame.data;
+
+    for (let row = 0; row < size; row++) {
+      const north = (size / 2 - row - .5) / radius;
+      for (let col = 0; col < size; col++) {
+        const east = (col + .5 - size / 2) / radius;
+        const distanceSquared = east * east + north * north;
+        const dest = 4 * (row * size + col);
+        // Blend the edge over a single canvas pixel.
+        const coverage = Math.min(1, .5 + (1 - distanceSquared) * radius / 2);
+        if (coverage <= 0) {
+          pixels[dest + 3] = 0;
+          continue;
+        }
+
+        // Undo the camera tilt to sample the matching longitude and latitude.
+        const depth = Math.sqrt(Math.max(0, 1 - distanceSquared));
+        const alongEquator = depth * cosTilt - north * sinTilt;
+        const lat = Math.asin(Math.max(-1, Math.min(1, depth * sinTilt + north * cosTilt)));
+        const lon = Math.atan2(east, alongEquator) + centerLongitude;
+        const u = Math.floor(((lon / (2 * Math.PI) + 1.5) % 1) * width);
+        const v = Math.min(height - 1, Math.floor((.5 - lat / Math.PI) * height));
+        const src = 4 * (v * width + u);
+
+        // Light the top-left of the sphere and give its rim a faint blue tint.
+        const light = Math.max(0, -.5 * east + .45 * north + .74 * depth);
+        const shade = .52 + .58 * light;
+        const rim = (1 - depth) ** 4 * (.15 + .55 * light);
+        pixels[dest] = data[src] * shade + 30 * rim;
+        pixels[dest + 1] = data[src + 1] * shade + 76 * rim;
+        pixels[dest + 2] = data[src + 2] * shade + 120 * rim;
+        pixels[dest + 3] = coverage * 255;
+      }
+    }
+    context.putImageData(frame, 0, 0);
+  }
+
   function render() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(draw);
+  }
+
+  function draw() {
+    framePending = false;
     projection.rotate([-longitude, -latitude, 0]).scale(98 * zoom);
-    const outline = path(sphere);
-    svg.querySelector('.globe-ocean').setAttribute('d', outline);
-    svg.querySelector('.globe-shade').setAttribute('d', outline);
-    svg.querySelector('.globe-grid').setAttribute('d', path(grid));
-    svg.querySelector('.globe-land').setAttribute('d', path(window.homepageLand));
+    if (texture) {
+      drawTexture();
+    } else {
+      const outline = path(sphere);
+      svg.querySelector('.globe-ocean').setAttribute('d', outline);
+      svg.querySelector('.globe-shade').setAttribute('d', outline);
+      svg.querySelector('.globe-grid').setAttribute('d', path(grid));
+      svg.querySelector('.globe-land').setAttribute('d', path(window.homepageLand));
+    }
     const visible = location && d3.geoDistance([longitude, latitude], location.coordinates) < Math.PI / 2;
     marker.setAttribute('visibility', visible ? 'visible' : 'hidden');
     if (visible) {
@@ -206,6 +268,27 @@
   svg.addEventListener('pointercancel', releasePointer);
   svg.addEventListener('lostpointercapture', releasePointer);
   render();
+  if (context) {
+    const image = new Image();
+    image.onload = () => {
+      const source = document.createElement('canvas');
+      source.width = image.naturalWidth;
+      source.height = image.naturalHeight;
+      const sourceContext = source.getContext('2d');
+      if (!sourceContext) return;
+      try {
+        sourceContext.drawImage(image, 0, 0);
+        texture = sourceContext.getImageData(0, 0, source.width, source.height);
+        frame = context.createImageData(canvas.width, canvas.height);
+      } catch (_) {
+        texture = null;
+        return;
+      }
+      svg.classList.add('has-texture');
+      render();
+    };
+    image.src = new URL('../img/blue-marble.webp', document.currentScript.src).href;
+  }
   updateLabels();
   widget.querySelector('.globe-controls').hidden = false;
   locate();
