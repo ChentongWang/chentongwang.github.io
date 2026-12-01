@@ -9,10 +9,10 @@
 <meta content="王辰曈 的个人学术主页，介绍教育背景、高光谱处理与深度学习研究，以及面向具身智能的未来研究方向。" name="description"/>
 <link href="assets/img/monogram.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/css/theme-luka.css" rel="stylesheet"/>
-<link href="assets/css/custom.css?v=20261201-3" rel="stylesheet"/>
+<link href="assets/css/custom.css?v=20261201-globe-1" rel="stylesheet"/>
 <script src="assets/js/preferences.js"></script>
 <script defer="" src="assets/js/theme.js?v=20261119-1"></script>
-</head>
+<script defer="" src="assets/vendor/d3-array.min.js"></script><script defer="" src="assets/vendor/d3-geo.min.js"></script><script defer="" src="assets/js/globe-land.js"></script><script defer="" src="assets/js/visitor-globe.js"></script></head>
 <body class="theme-luka">
 <a class="skip-link" data-en="Skip to content" href="#main">跳转到正文</a>
 <nav aria-label="主导航" class="top-nav" data-en-aria-label="Main navigation">
@@ -45,6 +45,35 @@
 <p class="site-email"><a href="mailto:chentong_wang@tju.edu.cn">chentong_wang@tju.edu.cn</a></p>
 <div class="profile-links"><a href="https://github.com/ChentongWang">GitHub ↗</a><a data-en="Email ↗" href="mailto:chentong_wang@tju.edu.cn">邮件联系 ↗</a></div>
 <div class="research-note"><span class="eyebrow">RESEARCH FOCUS</span><p><span class="focus-stage">HSI Processing</span><span aria-hidden="true" class="focus-arrow">↓</span><span class="focus-stage">Embodied Intelligence</span></p></div>
+<section aria-labelledby="globe-title" class="visitor-globe">
+<h2 class="eyebrow" id="globe-title">YOU ARE HERE</h2>
+<div class="globe-view">
+<svg aria-describedby="globe-help" aria-label="可旋转和缩放的地球" id="visitorGlobe" role="img" tabindex="0" viewbox="0 0 240 240">
+<defs>
+<radialgradient cx="32%" cy="26%" id="globe-ocean" r="78%"><stop offset="0" stop-color="#3489b0"></stop><stop offset=".6" stop-color="#145077"></stop><stop offset="1" stop-color="#071b34"></stop></radialgradient>
+<radialgradient cx="32%" cy="26%" id="globe-shade" r="78%"><stop offset=".45" stop-color="#00112b" stop-opacity="0"></stop><stop offset="1" stop-color="#000b20" stop-opacity=".55"></stop></radialgradient>
+<clippath id="globe-viewport"><rect height="240" width="240"></rect></clippath>
+</defs>
+<g clip-path="url(#globe-viewport)">
+<path class="globe-ocean" fill="url(#globe-ocean)"></path>
+<path class="globe-grid"></path>
+<path class="globe-land"></path>
+<path class="globe-shade" fill="url(#globe-shade)"></path>
+<g id="globe-marker" visibility="hidden"><circle class="marker-halo" r="8"></circle><circle class="marker-dot" r="3.5"></circle></g>
+</g>
+</svg>
+</div>
+<p aria-live="polite" class="globe-location" id="globe-location" role="status">正在获取大致位置…</p>
+<div class="globe-controls" hidden="">
+<button aria-label="缩小" id="globeZoomOut" type="button">−</button>
+<button aria-label="回到我的位置" disabled="" id="globeCenter" type="button">⌖</button>
+<button aria-label="放大" id="globeZoomIn" type="button">+</button>
+</div>
+<p class="globe-help" id="globe-help">拖动旋转 · 滚轮或双指缩放</p>
+<p class="globe-privacy">仅显示你自己的 IP 大致位置。</p>
+<noscript>启用 JavaScript 后可旋转地球并查看自己的大致位置。</noscript>
+</section>
+
 </div>
 </header>
 <main class="content" id="main">

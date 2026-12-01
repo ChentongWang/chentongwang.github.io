@@ -57,6 +57,28 @@ body.theme-luka .image.avatar img {
 .research-note p { font-size: 21px; line-height: 1.7; margin: 12px 0; text-align: center; }
 .focus-stage, .focus-arrow { display: block; }
 .focus-arrow { color: inherit; line-height: 1.5; }
+.visitor-globe { width: 240px; max-width: 100%; margin: 18px auto 32px; padding: 20px 8px 0; border-top: 1px solid var(--luka-border); text-align: center; }
+.visitor-globe h2 { margin: 0; text-align: left; }
+.globe-view { width: 224px; max-width: 100%; margin: 4px auto 0; }
+#visitorGlobe { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; border-radius: 12px; }
+#visitorGlobe:active { cursor: grabbing; }
+.globe-grid { fill: none; stroke: #a6d9ed; stroke-width: .45; opacity: .24; }
+.globe-land { fill: #88b69e; stroke: #d3e2c4; stroke-width: .35; }
+.marker-halo { fill: #ffc17b; fill-opacity: .22; stroke: #ffcf94; stroke-width: .8; }
+.marker-dot { fill: #ffbc6b; stroke: #fff1d8; stroke-width: 1; }
+.globe-location { margin: 0 0 10px; color: var(--luka-text); font-size: 12px; overflow-wrap: anywhere; }
+.globe-controls { display: flex; justify-content: center; gap: 10px; }
+.globe-controls[hidden] { display: none; }
+.globe-controls button { width: 30px; height: 30px; border: 1px solid var(--luka-border); border-radius: 50%; background: var(--luka-bg); color: var(--luka-text); cursor: pointer; font-size: 17px; }
+.globe-controls button:hover { background: var(--luka-border); }
+.globe-controls button:disabled { opacity: .4; cursor: default; }
+.globe-help, .globe-privacy { margin: 10px 0 0; font-size: 10px; line-height: 1.7; color: var(--luka-secondary); }
+.globe-privacy { margin-top: 3px; }
+@media (max-width: 1080px) { .visitor-globe { margin-top: 28px; } }
+@media (min-width: 1081px) {
+  body.theme-luka .sidebar { position: static; height: auto; overflow: visible; padding-top: 120px; }
+  body.theme-luka .content { margin-left: 0; }
+}
 .muted { color: var(--luka-secondary); }
 .intro-title { font-size: clamp(32px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.3; margin: 20px 0 24px; font-weight: 500; }
 .intro-title span { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
