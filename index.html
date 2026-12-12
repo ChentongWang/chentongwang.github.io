@@ -9,7 +9,7 @@
 <meta content="王辰曈 的个人学术主页，介绍教育背景、高光谱处理与深度学习研究，以及面向具身智能的未来研究方向。" name="description"/>
 <link href="assets/img/monogram.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/css/theme-luka.css" rel="stylesheet"/>
-<link href="assets/css/custom.css?v=awards-1" rel="stylesheet"/>
+<link href="assets/css/custom.css?v=award-icons-1" rel="stylesheet"/>
 <script src="assets/js/preferences.js"></script>
 <script defer="" src="assets/js/theme.js?v=20261119-1"></script>
 <script defer="" src="assets/vendor/d3-array.min.js"></script><script defer="" src="assets/vendor/d3-geo.min.js"></script><script defer="" src="assets/js/globe-land.js"></script><script defer="" src="assets/js/visitor-globe.js?v=globe-satellite-1"></script></head>
@@ -197,21 +197,53 @@
 </section>
 <!-- 编辑区 5：获奖与荣誉。复制一行 li 即可新增，中文修改正文，英文修改 data-en。 -->
 <section aria-labelledby="awards-title" class="section" id="awards">
+<!-- 图标用 award-cup（奖杯）、award-medal（奖牌）或 award-rosette（绶带徽章），颜色用 award-gold、award-silver 或 award-bronze。 -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="award-shine" x1="0" y1="0" x2="1" y2=".6">
+    <stop stop-color="#fff" stop-opacity=".08"/><stop offset=".37" stop-color="#fff" stop-opacity=".5"/>
+    <stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#522900" stop-opacity=".19"/>
+  </linearGradient>
+  <path id="award-star" d="M0-4 1.2-1.4 4-.9 2 1.1 2.5 4 0 2.6-2.5 4-2 1.1-4-.9-1.2-1.4Z" fill="#fffdf3"/>
+  <path id="award-bowl" d="M5 2.5h14c0 8.4-2.6 13-7 13s-7-4.6-7-13Z"/>
+  <symbol id="award-cup" viewBox="0 0 24 24">
+    <path d="M6 5H2.2q0 6.8 6.5 7.2M18 5h3.8q0 6.8-6.5 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M10.7 14h2.6v2.3q0 2 3.2 2.7h-9q3.2-.7 3.2-2.7Z" fill="currentColor"/>
+    <use href="#award-bowl" fill="currentColor"/>
+    <use href="#award-bowl" fill="url(#award-shine)"/>
+    <use href="#award-star" transform="translate(12 8.3) scale(.84)"/>
+    <rect x="6" y="19" width="12" height="3" rx="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="award-medal" viewBox="0 0 24 24">
+    <path fill="#4767ad" d="M3 1.5h6.4l5.4 9.4H8.4Z"/>
+    <path fill="#799cea" d="M21 1.5h-6.4l-5.4 9.4h6.4Z"/>
+    <circle cx="12" cy="15" r="7.6" fill="currentColor"/>
+    <circle cx="12" cy="15" r="6.4" fill="url(#award-shine)" stroke="#fff" stroke-opacity=".58" stroke-width=".8"/>
+    <use href="#award-star" x="12" y="15"/>
+  </symbol>
+  <symbol id="award-rosette" viewBox="0 0 24 24">
+    <path d="M6 12 3 23l4.3-2 2.9 2.4L12 14l1.8 9.4 2.9-2.4 4.3 2-3-11Z" fill="currentColor"/>
+    <path d="M12 1 15 2.6l3.3.6.8 3.3L21 9.4l-1.9 2.9-.8 3.3-3.3.6-3 1.6-3-1.6-3.3-.6-.8-3.3L3 9.4l1.9-2.9.8-3.3L9 2.6Z" fill="currentColor"/>
+    <circle cx="12" cy="9.4" r="6.2" fill="url(#award-shine)" stroke="#fff" stroke-opacity=".65"/>
+    <use href="#award-star" x="12" y="9.4"/>
+  </symbol>
+</defs>
+</svg>
 <div class="section-heading"><h2 class="section-title" data-en="AWARDS &amp; HONOURS" id="awards-title">获奖与荣誉</h2><span aria-hidden="true" class="section-caption">AWARDS &amp; HONOURS</span></div>
 <h3 class="award-category" data-en="Academic Honours">学术荣誉</h3>
 <ul class="award-list">
-<li><span class="award-date" data-en="Oct 2026">2026.10</span><span data-en="National Scholarship for Graduate Students">研究生国家奖学金</span></li>
-<li><span class="award-date" data-en="Sep 2023">2023.09</span><span data-en="National Scholarship for Undergraduate Students">本科生国家奖学金</span></li>
-<li><span class="award-date" data-en="Sep 2021, Sep 2023">2021.09、2023.09</span><span data-en="First-Class University Scholarship, North China Electric Power University">华北电力大学校一等奖学金</span></li>
-<li><span class="award-date" data-en="Sep 2022">2022.09</span><span data-en="Second-Class University Scholarship, North China Electric Power University">华北电力大学校二等奖学金</span></li>
-<li><span class="award-date" data-en="Sep 2024">2024.09</span><span data-en="Special-Class Academic Scholarship, Tianjin University">天津大学特等学业奖学金</span></li>
-<li><span class="award-date" data-en="Dec 2025, Oct 2026">2025.12、2026.10</span><span data-en="First-Class Academic Scholarship, Tianjin University">天津大学一等学业奖学金</span></li>
+<li><span class="award-date" data-en="Oct 2026">2026.10</span><span class="award-name"><svg aria-hidden="true" class="award-gold" width="22" height="22"><use href="#award-cup"/></svg><span data-en="National Scholarship for Graduate Students">研究生国家奖学金</span></span></li>
+<li><span class="award-date" data-en="Sep 2023">2023.09</span><span class="award-name"><svg aria-hidden="true" class="award-gold" width="22" height="22"><use href="#award-cup"/></svg><span data-en="National Scholarship for Undergraduate Students">本科生国家奖学金</span></span></li>
+<li><span class="award-date" data-en="Sep 2021, Sep 2023">2021.09、2023.09</span><span class="award-name"><svg aria-hidden="true" class="award-gold" width="22" height="22"><use href="#award-medal"/></svg><span data-en="First-Class University Scholarship, North China Electric Power University">华北电力大学校一等奖学金</span></span></li>
+<li><span class="award-date" data-en="Sep 2022">2022.09</span><span class="award-name"><svg aria-hidden="true" class="award-silver" width="22" height="22"><use href="#award-medal"/></svg><span data-en="Second-Class University Scholarship, North China Electric Power University">华北电力大学校二等奖学金</span></span></li>
+<li><span class="award-date" data-en="Sep 2024">2024.09</span><span class="award-name"><svg aria-hidden="true" class="award-gold" width="22" height="22"><use href="#award-rosette"/></svg><span data-en="Special-Class Academic Scholarship, Tianjin University">天津大学特等学业奖学金</span></span></li>
+<li><span class="award-date" data-en="Dec 2025, Oct 2026">2025.12、2026.10</span><span class="award-name"><svg aria-hidden="true" class="award-gold" width="22" height="22"><use href="#award-medal"/></svg><span data-en="First-Class Academic Scholarship, Tianjin University">天津大学一等学业奖学金</span></span></li>
 </ul>
 <h3 class="award-category" data-en="Competition Awards">竞赛获奖</h3>
 <ul class="award-list">
-<li><span class="award-date" data-en="Jun 2023">2023.06</span><span data-en="Provincial Merit Award, College Students’ Innovative Entrepreneurial Training Plan Program">大学生创新创业训练计划项目省级优秀奖</span></li>
-<li><span class="award-date" data-en="Mar 2023">2023.03</span><span data-en="Provincial First Prize, 14th Chinese Mathematics Competitions (Mathematics Major)">第十四届全国大学生数学竞赛（数学类）省级一等奖</span></li>
-<li><span class="award-date" data-en="May 2022">2022.05</span><span data-en="Second Prize, 2022 North China Electric Power University Mathematical Modeling Competition">2022 年华北电力大学数学建模竞赛二等奖</span></li>
+<li><span class="award-date" data-en="Jun 2023">2023.06</span><span class="award-name"><svg aria-hidden="true" class="award-bronze" width="22" height="22"><use href="#award-rosette"/></svg><span data-en="Provincial Merit Award, College Students’ Innovative Entrepreneurial Training Plan Program">大学生创新创业训练计划项目<span class="award-level">省级优秀奖</span></span></span></li>
+<li><span class="award-date" data-en="Mar 2023">2023.03</span><span class="award-name"><svg aria-hidden="true" class="award-gold" width="22" height="22"><use href="#award-cup"/></svg><span data-en="Provincial First Prize, 14th Chinese Mathematics Competitions (Mathematics Major)">第十四届全国大学生数学竞赛<span class="award-level">（数学类）省级一等奖</span></span></span></li>
+<li><span class="award-date" data-en="May 2022">2022.05</span><span class="award-name"><svg aria-hidden="true" class="award-silver" width="22" height="22"><use href="#award-cup"/></svg><span data-en="Second Prize, 2022 North China Electric Power University Mathematical Modeling Competition">2022 年华北电力大学数学建模<span class="award-level">竞赛二等奖</span></span></span></li>
 </ul>
 </section>
 <section aria-labelledby="contact-title" class="section contact-section" id="contact">

@@ -118,6 +118,12 @@ html:lang(en) #awards .section-caption { display: none; }
 .award-category { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
 .award-list + .award-category { margin-top: 22px; }
 .award-list li { padding: 10px 0; font-size: 14px; line-height: 1.6; text-wrap: pretty; }
+.award-name { display: flex; align-items: flex-start; gap: 9px; }
+.award-name svg { flex: none; }
+.award-level { white-space: nowrap; }
+.award-gold { color: #e69e09; }
+.award-silver { color: #899bb2; }
+.award-bronze { color: #c47442; }
 .award-date { color: var(--luka-secondary); font-size: 12px; line-height: 22px; font-variant-numeric: tabular-nums; }
 .topic-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 22px 0 0; }
 .topic-tags li { border: 1px solid var(--luka-border); border-radius: 4px; font-size: 11px; padding: 4px 9px; color: var(--luka-secondary); }
